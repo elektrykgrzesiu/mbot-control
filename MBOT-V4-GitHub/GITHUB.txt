@@ -1,0 +1,6 @@
+1. Utwórz własne repozytorium mbot-control na GitHub. Nie umieszczaj w nim APK producenta, logów, kluczy ani danych konta. Publiczne repozytorium oznacza publiczny dostęp do kodu i instalatorów.
+2. Wgraj wszystkie pliki z tego ZIP, także folder .github. Jeśli przeglądarka nie wgra ukrytego folderu, utwórz ręcznie plik .github/workflows/build.yml i skopiuj jego zawartość.
+3. Settings > Pages > Source: GitHub Actions.
+4. Actions > Buduj APK i publikuj strony > Run workflow.
+5. Po udanym przebiegu otwórz adres z zadania deploy. Podstrony /bridge/ i /control/ zawierają APK. Pliki APK są też w artefakcie MBOT-APK.
+UWAGA: kompilacja nie była uruchomiona w środowisku autora. Bazą jest wcześniejszy projekt V4 (JPEG, HTTP). Nie jest to wersja spełniająca docelowe wymagania H.264, szyfrowania, 30 FPS ani automatycznego wybudzania. Nie publikuj danych osobistych. Nie obchodź zabezpieczeń Androida.
