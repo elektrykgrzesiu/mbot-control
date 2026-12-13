@@ -1,0 +1,48 @@
+name: Buduj APK i publikuj strony
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build
+        run: gradle --no-daemon :bridge:assembleDebug :control:assembleDebug
+      - name: Prepare downloads
+        run: |
+          cp bridge/build/outputs/apk/debug/bridge-debug.apk site/bridge/MBOT-Bridge.apk
+          cp control/build/outputs/apk/debug/control-debug.apk site/control/MBOT-Control.apk
+          sha256sum site/bridge/*.apk site/control/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MBOT-APK
+          path: site/*/*.apk
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
